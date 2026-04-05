@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Ahmed Fekry · Backend Engineer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Smooth reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Card hover effects */
+    .exp-card, .edu-card {
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .exp-card:hover, .edu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.15);
+      border-color: rgba(99, 102, 241, 0.2);
+    }
+    
+    /* Skill badges */
+    .skill-badge {
+      transition: all 0.3s ease;
+      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+      font-weight: 500;
+    }
+    
+    .skill-badge:hover {
+      transform: translateY(-2px) scale(1.02);
+      background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+    }
+    
+    /* Navigation */
+    nav {
+      transition: all 0.3s ease;
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #818cf8;
+      border-radius: 5px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6366f1;
+    }
+    
+    /* Modal styling */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+    
+    .modal-content {
+      background-color: white;
+      margin: 30px auto;
+      padding: 0;
+      max-width: 950px;
+      width: 100%;
+      border-radius: 28px;
+      position: relative;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+      animation: modalSlideIn 0.4s ease;
+    }
+    
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .close-modal {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 32px;
+      cursor: pointer;
+      color: #94a3b8;
+      transition: all 0.2s;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: white;
+    }
+    
+    .close-modal:hover {
+      color: #4f46e5;
+      transform: rotate(90deg);
+      background: #f1f5f9;
+    }
+    
+    /* CV Page Styles */
+    .cv-page {
+      background: white;
+      padding: 2.5rem;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      color: #1e293b;
+    }
+    
+    @media (max-width: 640px) {
+      .cv-page {
+        padding: 1.5rem;
+      }
+    }
+    
+    .cv-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    
+    .cv-name {
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 800;
+      background: linear-gradient(135deg, #4f46e5, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    
+    .cv-title {
+      font-size: clamp(16px, 3vw, 18px);
+      color: #475569;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    
+    .cv-contact {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+      font-size: clamp(12px, 2.5vw, 14px);
+    }
+    
+    .cv-contact a {
+      color: #4f46e5;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    
+    .cv-contact a:hover {
+      color: #312e81;
+      text-decoration: underline;
+    }
+    
+    .cv-section {
+      margin-bottom: 2rem;
+    }
+    
+    .cv-section-title {
+      font-size: clamp(20px, 4vw, 22px);
+      font-weight: 700;
+      color: #0f172a;
+      border-left: 4px solid #4f46e5;
+      padding-left: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    
+    .cv-job {
+      margin-bottom: 1.5rem;
+    }
+    
+    .cv-job-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    
+    .cv-company {
+      color: #4f46e5;
+    }
+    
+    .cv-date {
+      color: #64748b;
+      font-weight: 500;
+      font-size: 0.85em;
+    }
+    
+    .cv-bullet {
+      margin-left: 1.5rem;
+      list-style-type: disc;
+      color: #334155;
+    }
+    
+    .cv-bullet li {
+      margin-bottom: 0.5rem;
+    }
+    
+    .cv-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.625rem;
+    }
+    
+    .cv-skill {
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      color: #4f46e5;
+      padding: 0.375rem 1rem;
+      border-radius: 40px;
+      font-size: clamp(11px, 2vw, 13px);
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    
+    .cv-skill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(79, 70, 229, 0.15);
+    }
+    
+    /* Button hover effects */
+    .btn-primary {
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+    }
+    
+    .btn-outline {
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Social icons animation */
+    .social-icon {
+      transition: all 0.3s ease;
+    }
+    
+    .social-icon:hover {
+      transform: translateY(-3px) scale(1.1);
+    }
+    
+    /* Form inputs - Enhanced */
+    .form-input {
+      transition: all 0.3s ease;
+      background: #f9fafb;
+    }
+    
+    .form-input:focus {
+      background: white;
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+    
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #4f46e5, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Hero image glow */
+    .hero-image {
+      transition: all 0.5s ease;
+    }
+    
+    .hero-image:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 30px rgba(79, 70, 229, 0.3);
+    }
+    
+    /* Slider Styles */
+    .slider-container {
+      position: relative;
+      overflow: hidden;
+      padding: 20px 0;
+    }
+    
+    .slider-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+      gap: 24px;
+    }
+    
+    .slider-card {
+      flex: 0 0 calc(33.333% - 16px);
+      min-width: 0;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    @media (max-width: 1024px) {
+      .slider-card {
+        flex: 0 0 calc(50% - 12px);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .slider-card {
+        flex: 0 0 calc(100% - 0px);
+      }
+    }
+    
+    .slider-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+    
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      z-index: 10;
+      border: 1px solid rgba(99, 102, 241, 0.2);
+    }
+    
+    .slider-btn:hover {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: white;
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+    }
+    
+    .slider-btn.prev {
+      left: -20px;
+    }
+    
+    .slider-btn.next {
+      right: -20px;
+    }
+    
+    @media (max-width: 768px) {
+      .slider-btn.prev {
+        left: -10px;
+      }
+      .slider-btn.next {
+        right: -10px;
+      }
+      .slider-btn {
+        width: 40px;
+        height: 40px;
+      }
+    }
+    
+    .dots-container {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .dot.active {
+      width: 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #818cf8);
+    }
+    
+    .project-icon {
+      background: linear-gradient(135deg, #4f46e5, #818cf8);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 via-white to-gray-50 text-gray-800 antialiased">
+
+  <!-- STICKY NAVBAR -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md shadow-sm transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+      <div class="flex items-center justify-end">
+        <div class="flex items-center gap-4 sm:gap-8 text-sm font-medium">
+          <div class="hidden md:flex space-x-6 lg:space-x-8">
+            <a href="#about" class="text-gray-600 hover:text-indigo-600 transition-all duration-300 px-2 py-1 font-medium">About</a>
+            <a href="#skills" class="text-gray-600 hover:text-indigo-600 transition-all duration-300 px-2 py-1 font-medium">Skills</a>
+            <a href="#experience" class="text-gray-600 hover:text-indigo-600 transition-all duration-300 px-2 py-1 font-medium">Experience</a>
+            <a href="#projects" class="text-gray-600 hover:text-indigo-600 transition-all duration-300 px-2 py-1 font-medium">Projects</a>
+            <a href="#education" class="text-gray-600 hover:text-indigo-600 transition-all duration-300 px-2 py-1 font-medium">Education</a>
+            <a href="#contact" class="text-gray-600 hover:text-indigo-600 transition-all duration-300 px-2 py-1 font-medium">Contact</a>
+          </div>
+          <div class="md:hidden flex items-center">
+            <button id="mobile-menu-btn" class="text-2xl p-2 focus:outline-none text-gray-600 hover:text-indigo-600 transition-all" aria-label="Menu">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden mt-3 pb-3 flex flex-col space-y-2 text-base font-medium">
+        <a href="#about" class="py-2 hover:text-indigo-600 transition-all px-2 rounded-lg hover:bg-indigo-50">About</a>
+        <a href="#skills" class="py-2 hover:text-indigo-600 transition-all px-2 rounded-lg hover:bg-indigo-50">Skills</a>
+        <a href="#experience" class="py-2 hover:text-indigo-600 transition-all px-2 rounded-lg hover:bg-indigo-50">Experience</a>
+        <a href="#projects" class="py-2 hover:text-indigo-600 transition-all px-2 rounded-lg hover:bg-indigo-50">Projects</a>
+        <a href="#education" class="py-2 hover:text-indigo-600 transition-all px-2 rounded-lg hover:bg-indigo-50">Education</a>
+        <a href="#contact" class="py-2 hover:text-indigo-600 transition-all px-2 rounded-lg hover:bg-indigo-50">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CV MODAL -->
+  <div id="cvModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <div class="cv-page" id="cvContent"></div>
+    </div>
+  </div>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-12 sm:pb-16">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="reveal mb-20 sm:mb-28">
+      <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+        <div class="flex-1 text-center md:text-left">
+          <div class="inline-block px-4 py-1.5 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-full text-indigo-600 font-medium text-sm mb-4">
+            👋 Welcome to my portfolio
+          </div>
+          <h1 class="text-5xl sm:text-6xl md:text-7xl font-bold leading-tight">
+            Ahmed <span class="gradient-text">Fekry</span>
+          </h1>
+          <p class="text-xl sm:text-2xl text-gray-600 mt-3">Backend Engineer (Laravel)</p>
+          <p class="text-base sm:text-lg text-gray-500 mt-6 max-w-2xl mx-auto md:mx-0 leading-relaxed">I build scalable, API‑driven systems with clean architecture. 2+ years of crafting multi‑tenant platforms, real‑time apps, and payment integrations.</p>
+          
+          <div class="flex flex-wrap gap-3 justify-center md:justify-start mt-8">
+            <a href="#contact" class="btn-primary bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white px-7 py-3 rounded-full font-semibold shadow-md transition-all duration-300 inline-flex items-center gap-2">
+              <i class="fas fa-paper-plane"></i> Hire me
+            </a>
+            <a href="#projects" class="btn-outline border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50 px-7 py-3 rounded-full font-semibold transition-all duration-300 inline-flex items-center gap-2">
+              <i class="fas fa-code-branch"></i> View projects
+            </a>
+            <button id="viewCVBtn" class="btn-outline border border-gray-300 text-gray-700 hover:border-indigo-600 hover:text-indigo-600 px-7 py-3 rounded-full font-medium transition-all duration-300 inline-flex items-center gap-2">
+              <i class="far fa-file-alt"></i> View CV
+            </button>
+            <button id="downloadCVBtn" class="btn-outline border border-gray-300 text-gray-700 hover:border-indigo-600 hover:text-indigo-600 px-7 py-3 rounded-full font-medium transition-all duration-300 inline-flex items-center gap-2">
+              <i class="fas fa-download"></i> Download CV
+            </button>
+          </div>
+          
+          <div class="flex gap-4 justify-center md:justify-start mt-8">
+            <a href="https://github.com/Fekryelsherif" target="_blank" class="social-icon w-11 h-11 rounded-full bg-gray-100 hover:bg-indigo-100 flex items-center justify-center text-gray-600 hover:text-indigo-600 transition-all duration-300">
+              <i class="fab fa-github text-xl"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/ahmed-fekry-7b862a217" target="_blank" class="social-icon w-11 h-11 rounded-full bg-gray-100 hover:bg-indigo-100 flex items-center justify-center text-gray-600 hover:text-indigo-600 transition-all duration-300">
+              <i class="fab fa-linkedin-in text-xl"></i>
+            </a>
+            <a href="mailto:am2048874@gmail.com" target="_blank" class="social-icon w-11 h-11 rounded-full bg-gray-100 hover:bg-indigo-100 flex items-center justify-center text-gray-600 hover:text-indigo-600 transition-all duration-300">
+              <i class="fas fa-envelope text-xl"></i>
+            </a>
+            <a href="https://wa.me/201113607378" target="_blank" class="social-icon w-11 h-11 rounded-full bg-gray-100 hover:bg-indigo-100 flex items-center justify-center text-gray-600 hover:text-indigo-600 transition-all duration-300">
+              <i class="fab fa-whatsapp text-xl"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div class="flex-1 flex justify-center items-center">
+          <div class="relative">
+            <div class="absolute inset-0 bg-gradient-to-r from-indigo-400 to-purple-400 rounded-full blur-2xl opacity-20 animate-pulse"></div>
+            <div class="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full bg-gradient-to-br from-indigo-400 to-indigo-600 flex items-center justify-center overflow-hidden shadow-2xl hero-image">
+              <img src="https://github.com/Fekryelsherif.png" alt="Ahmed Fekry" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="reveal mb-20 sm:mb-28">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl sm:text-4xl font-bold gradient-text">About me</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-indigo-600 to-indigo-400 mx-auto mt-3 rounded-full"></div>
+      </div>
+      <div class="bg-white p-8 sm:p-10 rounded-3xl shadow-lg border border-gray-100">
+        <p class="text-gray-700 leading-relaxed text-base sm:text-lg">Backend Developer with 2+ years of experience building scalable, API-driven systems using Laravel. Specialized in designing clean, modular architectures with Service Layer, Repository Pattern, and SOLID principles. Experienced in developing real-time applications, payment integrations, and complex business logic including dynamic pricing and multi-tenant systems. Strong background in database optimization, caching, and performance tuning. Familiar with Docker, CI/CD pipelines, and system design concepts for building reliable and maintainable applications.</p>
+        <div class="mt-6 flex flex-wrap gap-4 items-center">
+          <div class="flex items-center gap-2 text-gray-600">
+            <i class="fas fa-map-marker-alt text-indigo-500"></i>
+            <span>Beni Suef, Egypt</span>
+          </div>
+          <div class="flex items-center gap-2 text-gray-600">
+            <i class="fas fa-briefcase text-indigo-500"></i>
+            <span>Available for freelance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="reveal mb-20 sm:mb-28">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl sm:text-4xl font-bold gradient-text">Technical skills</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-indigo-600 to-indigo-400 mx-auto mt-3 rounded-full"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-lg flex items-center justify-center">
+              <i class="fas fa-code text-white text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800">Backend & Languages</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge px-4 py-2 rounded-full text-sm font-medium">PHP</span>
+            <span class="skill-badge px-4 py-2 rounded-full text-sm font-medium">Laravel</span>
+            <span class="skill-badge px-4 py-2 rounded-full text-sm font-medium">MySQL</span>
+            <span class="skill-badge px-4 py-2 rounded-full text-sm font-medium">RESTful APIs</span>
+            <span class="skill-badge px-4 py-2 rounded-full text-sm font-medium">OOP/SOLID</span>
+            <span class="skill-badge px-4 py-2 rounded-full text-sm font-medium">Redis</span>
+            <span class="skill-badge px-4 py-2 rounded-full text-sm font-medium">WebSockets</span>
+          </div>
+        </div>
+        
+        <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-lg flex items-center justify-center">
+              <i class="fas fa-cloud text-white text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800">DevOps & Tools</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge px-4 py-2 rounded-full text-sm font-medium">Docker</span>
+            <span class="skill-badge px-4 py-2 rounded-full text-sm font-medium">CI/CD</span>
+            <span class="skill-badge px-4 py-2 rounded-full text-sm font-medium">Git/GitHub</span>
+            <span class="skill-badge px-4 py-2 rounded-full text-sm font-medium">Postman</span>
+            <span class="skill-badge px-4 py-2 rounded-full text-sm font-medium">System Design</span>
+          </div>
+        </div>
+        
+        <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-lg flex items-center justify-center">
+              <i class="fas fa-palette text-white text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800">Frontend & Soft</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-badge px-4 py-2 rounded-full text-sm font-medium">JavaScript</span>
+            <span class="skill-badge px-4 py-2 rounded-full text-sm font-medium">HTML/CSS</span>
+            <span class="skill-badge px-4 py-2 rounded-full text-sm font-medium">Algorithms</span>
+            <span class="skill-badge px-4 py-2 rounded-full text-sm font-medium">Problem Solving</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="reveal mb-20 sm:mb-28">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl sm:text-4xl font-bold gradient-text">Work experience</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-indigo-600 to-indigo-400 mx-auto mt-3 rounded-full"></div>
+      </div>
+      <div class="space-y-6">
+        <div class="exp-card bg-white p-6 sm:p-8 rounded-2xl shadow-lg border border-gray-100">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-4">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold text-gray-800">Back End Developer</h3>
+              <p class="text-indigo-600 font-semibold mt-1">@ JPR Digital</p>
+            </div>
+            <span class="bg-gradient-to-r from-indigo-50 to-indigo-100 text-indigo-600 px-4 py-1.5 rounded-full text-sm font-medium">10/2024 – 03/2025 · Onsite</span>
+          </div>
+          <p class="text-gray-600 leading-relaxed">Developed scalable backend systems delivering 7+ production features, improving operational efficiency by 30%. Optimized database queries reducing API response time by 40%.</p>
+        </div>
+
+        <div class="exp-card bg-white p-6 sm:p-8 rounded-2xl shadow-lg border border-gray-100">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-4">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold text-gray-800">Back End Developer</h3>
+              <p class="text-indigo-600 font-semibold mt-1">@ CODDIV</p>
+            </div>
+            <span class="bg-gradient-to-r from-indigo-50 to-indigo-100 text-indigo-600 px-4 py-1.5 rounded-full text-sm font-medium">01/2024 – 09/2024 · Online</span>
+          </div>
+          <p class="text-gray-600 leading-relaxed">Developed Souq let e-commerce platform with real-time chat & secure payments. Reduced page load by 35%, increased user retention by 25%.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="exp-card bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+            <h3 class="text-xl font-bold text-gray-800">Freelance Backend Developer</h3>
+            <p class="text-indigo-600 font-semibold mt-1">2024</p>
+            <p class="text-gray-600 mt-2">Designed and developed custom web solutions for multiple clients.</p>
+          </div>
+          <div class="exp-card bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+            <h3 class="text-xl font-bold text-gray-800">Backend Intern</h3>
+            <p class="text-indigo-600 font-semibold mt-1">@ Sphinx</p>
+            <p class="text-gray-600 mt-2">Enhanced School Management System (06/2023 – 12/2023)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION - SLIDER -->
+    <section id="projects" class="reveal mb-20 sm:mb-28">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl sm:text-4xl font-bold gradient-text">Featured projects</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-indigo-600 to-indigo-400 mx-auto mt-3 rounded-full"></div>
+        <p class="text-gray-500 mt-4">10+ production-ready systems built with Laravel · Swipe to explore</p>
+      </div>
+      
+      <div class="slider-container relative">
+        <div class="slider-btn prev" id="prevBtn">
+          <i class="fas fa-chevron-left"></i>
+        </div>
+        <div class="slider-btn next" id="nextBtn">
+          <i class="fas fa-chevron-right"></i>
+        </div>
+        
+        <div class="overflow-hidden">
+          <div class="slider-track" id="sliderTrack">
+            <!-- Projects will be injected here via JavaScript -->
+          </div>
+        </div>
+        
+        <div class="dots-container" id="dotsContainer"></div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="reveal mb-20 sm:mb-28">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl sm:text-4xl font-bold gradient-text">Education</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-indigo-600 to-indigo-400 mx-auto mt-3 rounded-full"></div>
+      </div>
+      <div class="edu-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100 flex flex-col sm:flex-row items-start gap-6">
+        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-xl flex items-center justify-center">
+          <i class="fas fa-graduation-cap text-white text-3xl"></i>
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold text-gray-800">Faculty of Computers and Artificial Intelligence</h3>
+          <p class="text-indigo-600 font-semibold mt-1">Medical Informatics Department · 2019 – 2023</p>
+          <p class="text-gray-600 mt-2">Graduated with grade 3.33 (Excellent). Coursework: data structures, algorithms, databases, software engineering.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION - ENHANCED FORM -->
+    <section id="contact" class="reveal mb-12">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl sm:text-4xl font-bold gradient-text">Get in touch</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-indigo-600 to-indigo-400 mx-auto mt-3 rounded-full"></div>
+        <p class="text-gray-500 mt-4">Have a project in mind? Let's work together!</p>
+      </div>
+      
+      <div class="grid lg:grid-cols-5 gap-8">
+        <!-- Contact Info -->
+        <div class="lg:col-span-2">
+          <div class="bg-gradient-to-br from-indigo-600 to-indigo-700 rounded-3xl p-8 text-white h-full">
+            <div class="mb-8">
+              <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mb-4">
+                <i class="fas fa-paper-plane text-3xl"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-2">Let's talk!</h3>
+              <p class="text-indigo-100">I'm always excited to work on new projects and bring ideas to life.</p>
+            </div>
+            
+            <div class="space-y-6">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                  <p class="text-indigo-200 text-sm">Email</p>
+                  <a href="mailto:am2048874@gmail.com" class="text-white hover:underline">am2048874@gmail.com</a>
+                </div>
+              </div>
+              
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                  <i class="fas fa-phone-alt"></i>
+                </div>
+                <div>
+                  <p class="text-indigo-200 text-sm">Phone</p>
+                  <a href="tel:+201113607378" class="text-white hover:underline">+20 111 360 7378</a>
+                </div>
+              </div>
+              
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                  <i class="fab fa-whatsapp"></i>
+                </div>
+                <div>
+                  <p class="text-indigo-200 text-sm">WhatsApp</p>
+                  <a href="https://wa.me/201113607378" target="_blank" class="text-white hover:underline">Send a message</a>
+                </div>
+              </div>
+              
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                  <p class="text-indigo-200 text-sm">Location</p>
+                  <p class="text-white">Beni Suef, Egypt</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mt-8 pt-6 border-t border-white/20">
+              <div class="flex gap-3">
+                <a href="https://github.com/Fekryelsherif" target="_blank" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-all">
+                  <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/ahmed-fekry-7b862a217" target="_blank" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-all">
+                  <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://wa.me/201113607378" target="_blank" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-all">
+                  <i class="fab fa-whatsapp"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Contact Form -->
+        <div class="lg:col-span-3">
+          <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-gray-100">
+            <form id="contactForm" class="space-y-6">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block mb-2 text-sm font-semibold text-gray-700">
+                    <i class="fas fa-user text-indigo-500 mr-2"></i>Full name
+                  </label>
+                  <input type="text" name="name" placeholder="Ahmed Fekry" 
+                    class="form-input w-full p-3.5 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" 
+                    required>
+                </div>
+                <div>
+                  <label class="block mb-2 text-sm font-semibold text-gray-700">
+                    <i class="fas fa-envelope text-indigo-500 mr-2"></i>Email address
+                  </label>
+                  <input type="email" name="email" placeholder="hello@example.com" 
+                    class="form-input w-full p-3.5 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" 
+                    required>
+                </div>
+              </div>
+              
+              <div>
+                <label class="block mb-2 text-sm font-semibold text-gray-700">
+                  <i class="fas fa-tag text-indigo-500 mr-2"></i>Subject
+                </label>
+                <input type="text" name="subject" placeholder="Project inquiry / Collaboration / Job opportunity" 
+                  class="form-input w-full p-3.5 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all">
+              </div>
+              
+              <div>
+                <label class="block mb-2 text-sm font-semibold text-gray-700">
+                  <i class="fas fa-comment-dots text-indigo-500 mr-2"></i>Message
+                </label>
+                <textarea name="message" rows="5" placeholder="Tell me about your project, ideas, or anything you'd like to discuss..." 
+                  class="form-input w-full p-3.5 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all resize-none" 
+                  required></textarea>
+              </div>
+              
+              <div class="flex flex-col sm:flex-row gap-4 items-center justify-between">
+                <button type="submit" class="bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white px-8 py-3.5 rounded-xl font-semibold shadow-md transition-all duration-300 transform hover:scale-105 w-full sm:w-auto flex items-center justify-center gap-2">
+                  <i class="fas fa-paper-plane"></i>
+                  Send message
+                </button>
+                <p id="form-feedback" class="text-sm text-green-600 hidden flex items-center gap-2">
+                  <i class="fas fa-check-circle"></i>
+                  <span>Message sent successfully! I'll get back to you soon.</span>
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-gray-100 py-8 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p class="text-gray-500 text-sm">© 2025 Ahmed Fekry. Crafted with <i class="fas fa-heart text-red-500"></i> for excellence</p>
+        <div class="flex gap-4">
+          <a href="https://github.com/Fekryelsherif" target="_blank" class="social-icon w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-indigo-100 hover:text-indigo-600 transition-all">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/ahmed-fekry-7b862a217" target="_blank" class="social-icon w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-indigo-100 hover:text-indigo-600 transition-all">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="mailto:am2048874@gmail.com" class="social-icon w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-indigo-100 hover:text-indigo-600 transition-all">
+            <i class="fas fa-envelope"></i>
+          </a>
+          <a href="https://wa.me/201113607378" target="_blank" class="social-icon w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-indigo-100 hover:text-indigo-600 transition-all">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Projects data
+    const projects = [
+      { icon: "fa-store", title: "Multi-Tenant Marketplace", tech: "Laravel · MySQL · Pusher · Stripe", desc: "Scalable multi-tenant marketplace with isolated data, dynamic domains, role-based access & real-time notifications.", achievement: "Improved maintainability by 40%", color: "from-indigo-500 to-purple-500", link: "https://github.com/Fekryelsherif/Multi-Tenant-Marketplace" },
+      { icon: "fa-chart-line", title: "Dynamic Pricing Booking", tech: "Laravel · Redis · Stripe · Google APIs", desc: "Multi-tenant booking with demand-based pricing engine, price locking & flexible payments.", achievement: "50% pricing flexibility · 40% faster response", color: "from-blue-500 to-cyan-500", link: "https://github.com/Fekryelsherif/Dynamic-Pricing-Engine" },
+      { icon: "fa-gavel", title: "Live Auction System", tech: "WebSockets · Redis · Paymob · Sanctum", desc: "Real-time auction with live bidding, wallet system, anti-sniping logic.", achievement: "1000+ concurrent bids · 40% performance boost", color: "from-purple-500 to-pink-500", link: "https://github.com/Fekryelsherif/live-auction-system" },
+      { icon: "fa-utensils", title: "Restaurant Management", tech: "OpenStreetMap · Leaflet · Sanctum", desc: "Order processing, delivery tracking, role-based access for admins, users & drivers.", achievement: "40% tracking efficiency · 30% faster API", color: "from-green-500 to-emerald-500", link: "https://github.com/Fekryelsherif/restaurant-management-system" },
+      { icon: "fa-shopping-cart", title: "Souq let (E‑commerce)", tech: "Pusher · Laravel Localization", desc: "Multi-language REST APIs, real-time chat, admin dashboard with full control.", achievement: "30% faster response · 40% fewer vulnerabilities", color: "from-orange-500 to-red-500", link: "https://github.com/Fekryelsherif/souq_let" },
+      { icon: "fa-child", title: "Bambini (Grad Project)", tech: "Laravel · Sanctum", desc: "Children diagnosis support for mothers and doctors.", achievement: "20% system efficiency improvement", color: "from-pink-500 to-rose-500", link: "https://github.com/Fekryelsherif/Graduated-Project" },
+      { icon: "fa-truck", title: "Customs Management", tech: "Pusher · Queues · Events", desc: "Shipment workflows with real-time communication.", achievement: "60% faster communication · 35% faster response", color: "from-amber-500 to-yellow-500", link: "https://github.com/Fekryelsherif/Customs" },
+      { icon: "fa-building", title: "Branches Management", tech: "Laravel · Sanctum", desc: "Employees, sales, targets across multiple branches.", achievement: "30% performance · 40% efficiency", color: "from-teal-500 to-cyan-500", link: "https://github.com/Fekryelsherif/Branch-Management-System" },
+      { icon: "fa-users", title: "Referral Management", tech: "Clean Architecture · Repository Pattern", desc: "Multi-level referral with hierarchical tracking.", achievement: "Unlimited levels · 35% faster lookup", color: "from-violet-500 to-purple-500", link: "https://github.com/Fekryelsherif/Referral-System" },
+      { icon: "fa-school", title: "School Management", tech: "Laravel · Sanctum", desc: "Students choose subjects and teachers.", achievement: "30% educational process improvement", color: "from-indigo-500 to-blue-500", link: "https://github.com/Fekryelsherif/School-Management-System" }
+    ];
+
+    let currentIndex = 0;
+    const track = document.getElementById('sliderTrack');
+    const dotsContainer = document.getElementById('dotsContainer');
+    let itemsPerView = 3;
+
+    function updateItemsPerView() {
+      if (window.innerWidth <= 768) itemsPerView = 1;
+      else if (window.innerWidth <= 1024) itemsPerView = 2;
+      else itemsPerView = 3;
+    }
+
+    function createProjectCard(project) {
+      return `
+        <div class="slider-card">
+          <div class="bg-gradient-to-br ${project.color} p-4">
+            <div class="w-12 h-12 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center">
+              <i class="fas ${project.icon} text-white text-2xl"></i>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-2">${project.title}</h3>
+            <p class="text-indigo-600 text-xs font-medium mb-3">${project.tech}</p>
+            <p class="text-gray-500 text-sm mb-4">${project.desc}</p>
+            <div class="mb-4 text-xs bg-gradient-to-r from-indigo-50 to-purple-50 text-indigo-600 p-2 rounded-lg font-medium">✔ ${project.achievement}</div>
+            <a href="${project.link}" target="_blank" class="inline-flex items-center gap-2 text-gray-500 hover:text-indigo-600 transition-all">
+              <i class="fab fa-github text-lg"></i>
+              <span class="text-sm">View on GitHub</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlider() {
+      updateItemsPerView();
+      const totalSlides = projects.length;
+      
+      let slidesHTML = '';
+      for (let i = 0; i < totalSlides; i++) {
+        slidesHTML += createProjectCard(projects[i]);
+      }
+      track.innerHTML = slidesHTML;
+      
+      const dotsCount = Math.ceil(totalSlides / itemsPerView);
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < dotsCount; i++) {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (i === Math.floor(currentIndex / itemsPerView)) dot.classList.add('active');
+        dot.addEventListener('click', () => {
+          currentIndex = i * itemsPerView;
+          updateSliderPosition();
+        });
+        dotsContainer.appendChild(dot);
+      }
+      updateSliderPosition();
+    }
+
+    function updateSliderPosition() {
+      updateItemsPerView();
+      const totalSlides = projects.length;
+      const maxIndex = Math.max(0, totalSlides - itemsPerView);
+      if (currentIndex > maxIndex) currentIndex = maxIndex;
+      if (currentIndex < 0) currentIndex = 0;
+      
+      const cardWidth = document.querySelector('.slider-card')?.offsetWidth || 300;
+      const gap = 24;
+      const offset = -(currentIndex * (cardWidth + gap));
+      track.style.transform = `translateX(${offset}px)`;
+      
+      const currentDotIndex = Math.floor(currentIndex / itemsPerView);
+      document.querySelectorAll('.dot').forEach((dot, idx) => {
+        if (idx === currentDotIndex) dot.classList.add('active');
+        else dot.classList.remove('active');
+      });
+    }
+
+    function nextSlide() {
+      updateItemsPerView();
+      const totalSlides = projects.length;
+      const maxIndex = Math.max(0, totalSlides - itemsPerView);
+      if (currentIndex + itemsPerView < totalSlides) {
+        currentIndex += itemsPerView;
+        if (currentIndex > maxIndex) currentIndex = maxIndex;
+        updateSliderPosition();
+      }
+    }
+
+    function prevSlide() {
+      if (currentIndex - itemsPerView >= 0) {
+        currentIndex -= itemsPerView;
+        updateSliderPosition();
+      } else if (currentIndex > 0) {
+        currentIndex = 0;
+        updateSliderPosition();
+      }
+    }
+
+    // Initialize slider
+    renderSlider();
+    window.addEventListener('resize', () => {
+      renderSlider();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', prevSlide);
+    document.getElementById('nextBtn').addEventListener('click', nextSlide);
+
+    // Mobile menu
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+    }
+
+    // Sticky navbar
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) nav.classList.add('shadow-md', 'bg-white/90');
+      else nav.classList.remove('shadow-md', 'bg-white/90');
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('revealed'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Contact form - Enhanced
+    const contactForm = document.getElementById('contactForm');
+    const feedback = document.getElementById('form-feedback');
+    
+    if (contactForm) {
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalHTML = submitBtn.innerHTML;
+        
+        // Show loading state
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        submitBtn.disabled = true;
+        
+        // Simulate sending (replace with actual API call)
+        setTimeout(() => {
+          // Success feedback
+          feedback.classList.remove('hidden');
+          feedback.style.opacity = '0';
+          feedback.style.transform = 'translateY(-10px)';
+          setTimeout(() => {
+            feedback.style.opacity = '1';
+            feedback.style.transform = 'translateY(0)';
+          }, 10);
+          
+          // Reset form
+          contactForm.reset();
+          
+          // Reset button
+          submitBtn.innerHTML = originalHTML;
+          submitBtn.disabled = false;
+          
+          // Hide feedback after 5 seconds
+          setTimeout(() => {
+            feedback.style.opacity = '0';
+            feedback.style.transform = 'translateY(-10px)';
+            setTimeout(() => {
+              feedback.classList.add('hidden');
+              feedback.style.opacity = '';
+              feedback.style.transform = '';
+            }, 300);
+          }, 5000);
+        }, 1500);
+      });
+    }
+
+    // CV Modal
+    const modal = document.getElementById('cvModal');
+    const viewBtn = document.getElementById('viewCVBtn');
+    const downloadBtn = document.getElementById('downloadCVBtn');
+    const closeBtn = document.querySelector('.close-modal');
+    const cvContent = document.getElementById('cvContent');
+
+    const cvHTML = `<div class="cv-header"><div class="cv-name">AHMED Fekry</div><div class="cv-title">Software Engineer</div><div class="cv-contact"><span><a href="mailto:am2048874@gmail.com" target="_blank">✉ am2048874@gmail.com</a></span><span><a href="https://www.linkedin.com/in/ahmed-fekry-7b862a217" target="_blank">🔗 linkedin.com/in/ahmed-fekry-7b862a217</a></span><span><a href="https://github.com/Fekryelsherif" target="_blank">🐙 github.com/Fekryelsherif</a></span><span><a href="tel:+201113607378" target="_blank">📱 +201113607378</a></span></div></div><div class="cv-section"><div class="cv-section-title">Summary</div><p>Backend Developer with 2+ years of experience building scalable, API-driven systems using Laravel. Specialized in designing clean, modular architectures with Service Layer, Repository Pattern, and SOLID principles.</p></div><div class="cv-section"><div class="cv-section-title">Education History</div><p>Graduated from Faculty of Computers and Artificial Intelligence (Medical Informatics Department) 2019 - 2023 With a grade of 3.33 (excellent)</p></div><div class="cv-section"><div class="cv-section-title">Technology Skills</div><div class="cv-skills"><span class="cv-skill">PHP</span><span class="cv-skill">Laravel</span><span class="cv-skill">MySQL</span><span class="cv-skill">RESTful APIs</span><span class="cv-skill">Docker</span><span class="cv-skill">Git</span></div></div>`;
+
+    if (viewBtn) viewBtn.addEventListener('click', () => { cvContent.innerHTML = cvHTML; modal.style.display = 'block'; document.body.style.overflow = 'hidden'; });
+    if (downloadBtn) downloadBtn.addEventListener('click', (e) => { e.preventDefault(); const blob = new Blob([`<!DOCTYPE html><html><head><title>Ahmed Fekry - CV</title><style>body{font-family:Arial;max-width:900px;margin:40px auto;padding:20px}</style></head><body>${cvHTML}</body></html>`], { type: 'text/html' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'Ahmed_Fekry_CV.html'; a.click(); URL.revokeObjectURL(url); });
+    if (closeBtn) closeBtn.addEventListener('click', () => { modal.style.display = 'none'; document.body.style.overflow = 'auto'; });
+    window.addEventListener('click', (e) => { if (e.target === modal) { modal.style.display = 'none'; document.body.style.overflow = 'auto'; } });
+  </script>
+</body>
+</html>
